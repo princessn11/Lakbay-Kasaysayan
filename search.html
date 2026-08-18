@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Search | Lakbay Kasaysayan</title>
+
+
+<style>
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+body {
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: #f7f1df;
+
+    color: #222;
+
+}
+
+
+/* NAVIGATION */
+
+.navbar {
+
+    background: #082c44;
+
+    padding: 18px 7%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+.logo {
+
+    color: #f4c542;
+
+    font-size: 23px;
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+}
+
+
+.back {
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+}
+
+
+.back:hover {
+
+    color: #f4c542;
+
+}
+
+
+/* SEARCH PAGE */
+
+.search-page {
+
+    min-height: 100vh;
+
+    padding: 130px 7% 80px;
+
+}
+
+
+.title {
+
+    text-align: center;
+
+    margin-bottom: 40px;
+
+}
+
+
+.title h1 {
+
+    color: #123c5a;
+
+    font-size: 48px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.title p {
+
+    color: #666;
+
+    font-size: 18px;
+
+}
+
+
+/* SEARCH BOX */
+
+.search-container {
+
+    max-width: 750px;
+
+    margin: auto;
+
+    position: relative;
+
+}
+
+
+.search-container input {
+
+    width: 100%;
+
+    padding: 20px 60px 20px 25px;
+
+    border: 2px solid #ddd;
+
+    border-radius: 40px;
+
+    outline: none;
+
+    font-size: 18px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.1);
+
+}
+
+
+.search-container input:focus {
+
+    border-color: #123c5a;
+
+}
+
+
+.search-icon {
+
+    position: absolute;
+
+    right: 25px;
+
+    top: 16px;
+
+    font-size: 25px;
+
+}
+
+
+/* RESULTS */
+
+.results {
+
+    max-width: 1000px;
+
+    margin: 50px auto;
+
+}
+
+
+.result-card {
+
+    background: white;
+
+    display: flex;
+
+    gap: 25px;
+
+    margin-bottom: 25px;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,.1);
+
+    transition: .3s;
+
+}
+
+
+.result-card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+
+.result-card img {
+
+    width: 220px;
+
+    height: 150px;
+
+    object-fit: cover;
+
+    border-radius: 12px;
+
+}
+
+
+.result-info h2 {
+
+    color: #123c5a;
+
+    margin-bottom: 8px;
+
+}
+
+
+.location {
+
+    color: #c62828;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+
+}
+
+
+.result-info p {
+
+    line-height: 1.6;
+
+    color: #555;
+
+}
+
+
+.no-results {
+
+    text-align: center;
+
+    padding: 50px;
+
+    color: #777;
+
+    display: none;
+
+}
+
+
+@media(max-width:700px) {
+
+    .navbar {
+
+        flex-direction: column;
+
+        gap: 10px;
+
+    }
+
+
+    .result-card {
+
+        flex-direction: column;
+
+    }
+
+
+    .result-card img {
+
+        width: 100%;
+
+        height: 200px;
+
+    }
+
+
+    .title h1 {
+
+        font-size: 35px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <a
+        href="index.html"
+        class="logo">
+
+        🇵🇭 Lakbay Kasaysayan
+
+    </a>
+
+
+    <a
+        href="index.html"
+        class="back">
+
+        ← Back to Home
+
+    </a>
+
+</nav>
+
+
+<!-- SEARCH PAGE -->
+
+<section class="search-page">
+
+
+    <div class="title">
+
+        <h1>
+            🔎 Search Philippine History
+        </h1>
+
+        <p>
+            Search for a historical place,
+            city, province, or region.
+        </p>
+
+    </div>
+
+
+    <div class="search-container">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Example: Intramuros, Cebu, Zamboanga..."
+            onkeyup="searchPlaces()">
+
+        <span class="search-icon">
+            🔍
+        </span>
+
+    </div>
+
+
+    <div
+        class="results"
+        id="results">
+
+
+        <!-- 1 -->
+
+        <div
+            class="result-card"
+            data-search="intramuros manila luzon">
+
+            <img src="https://i.pinimg.com/originals/04/8b/28/048b28f05f1fdfb7ab12ba18f9f268b7.jpg">
+
+            <div class="result-info">
+
+                <h2>
+                    Intramuros
+                </h2>
+
+                <div class="location">
+                    📍 Manila, Luzon
+                </div>
+
+                <p>
+                    The historic walled city of Manila
+                    and an important heritage district.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 2 -->
+
+        <div
+            class="result-card"
+            data-search="rizal park manila luzon">
+
+            <img src="https://www.brigadanews.ph/wp-content/uploads/2025/01/luneta.jpg">
+
+            <div class="result-info">
+
+                <h2>
+                    Rizal Park
+                </h2>
+
+                <div class="location">
+                    📍 Manila, Luzon
+                </div>
+
+                <p>
+                    A historic park honoring
+                    Dr. José Rizal.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 3 -->
+
+        <div
+            class="result-card"
+            data-search="barasoain church malolos bulacan luzon">
+
+            <img src="https://static.wixstatic.com/media/1bce5d_9cc908b9b2c8491db7fbf84cdeb6f665~mv2.jpg/v1/fill/w_940,h_788,al_c/1bce5d_9cc908b9b2c8491db7fbf84cdeb6f665~mv2.jpg">
+
+            <div class="result-info">
+
+                <h2>
+                    Barasoain Church
+                </h2>
+
+                <div class="location">
+                    📍 Malolos, Bulacan
+                </div>
+
+                <p>
+                    A historic church associated
+                    with the First Philippine Republic.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 4 -->
+
+        <div
+            class="result-card"
+            data-search="aguinaldo shrine kawit cavite luzon">
+
+            <img src="https://3.bp.blogspot.com/-ThjZfHSkCc4/VW3GDoRWCVI/AAAAAAAAOPo/Uh5VQjdVokg/s1600/1.jpg">
+
+            <div class="result-info">
+
+                <h2>
+                    Aguinaldo Shrine
+                </h2>
+
+                <div class="location">
+                    📍 Kawit, Cavite
+                </div>
+
+                <p>
+                    The site where Philippine independence
+                    was proclaimed on June 12, 1898.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 5 -->
+
+        <div
+            class="result-card"
+            data-search="mabini shrine batangas luzon">
+
+            <img src="https://media-cdn.tripadvisor.com/media/photo-s/1a/aa/1e/15/museum.jpg">
+
+            <div class="result-info">
+
+                <h2>
+                    Mabini Shrine
+                </h2>
+
+                <div class="location">
+                    📍 Batangas, Luzon
+                </div>
+
+                <p>
+                    A site honoring Apolinario Mabini.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 6 -->
+
+        <div
+            class="result-card"
+            data-search="magellan cross cebu visayas">
+
+            <img src="https://kahibalo.com/wp-content/uploads/2024/10/krzyz-magellana-cebu-filipiny-fundacja-kahibalo-1.jpg">
+
+            <div class="result-info">
+
+                <h2>
+                    Magellan's Cross
+                </h2>
+
+                <div class="location">
+                    📍 Cebu, Visayas
+                </div>
+
+                <p>
+                    One of Cebu's best-known historical landmarks.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 7 -->
+
+        <div
+            class="result-card"
+            data-search="mactan shrine lapu lapu cebu visayas">
+
+            <img src="https://cebuinsights.com/wp-content/uploads/2021/07/Mactan-Shrine-1.webp">
+
+            <div class="result-info">
+
+                <h2>
+                    Mactan Shrine
+                </h2>
+
+                <div class="location">
+                    📍 Lapu-Lapu City, Cebu
+                </div>
+
+                <p>
+                    A landmark commemorating the
+                    Battle of Mactan.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 8 -->
+
+        <div
+            class="result-card"
+            data-search="miagao church iloilo visayas">
+
+            <img src="https://1.bp.blogspot.com/-MqzVslod6F4/T-FPO-7oVxI/AAAAAAAABIw/VlZNHd_OqLE/w1200-h630-p-k-no-nu/miagaochurch1.jpg">
+
+            <div class="result-info">
+
+                <h2>
+                    Miagao Church
+                </h2>
+
+                <div class="location">
+                    📍 Iloilo, Visayas
+                </div>
+
+                <p>
+                    A famous historic stone church
+                    in Iloilo.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 9 -->
+
+        <div
+            class="result-card"
+            data-search="rizal shrine dapitan zamboanga del norte mindanao">
+
+            <img src="https://1.bp.blogspot.com/-4jsW8Fd54BA/XoPI3oiBGjI/AAAAAAAAPBs/bHC0cJLux0UoxMXOK0JQGeryfeDuJ_QlQCLcBGAsYHQ/w640-h442/rizal-shrine-dapitan.JPG">
+
+            <div class="result-info">
+
+                <h2>
+                    Rizal Shrine Dapitan
+                </h2>
+
+                <div class="location">
+                    📍 Dapitan, Zamboanga del Norte
+                </div>
+
+                <p>
+                    A historical site connected to
+                    Rizal's exile.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 10 -->
+
+        <div
+            class="result-card"
+            data-search="fort pilar zamboanga city mindanao">
+
+            <img src="https://i.pinimg.com/originals/d1/5f/92/d15f92ea081f23f54622de415f4ac4a8.jpg">
+
+            <div class="result-info">
+
+                <h2>
+                    Fort Pilar
+                </h2>
+
+                <div class="location">
+                    📍 Zamboanga City, Mindanao
+                </div>
+
+                <p>
+                    One of Zamboanga City's important
+                    historical landmarks.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="no-results"
+            id="noResults">
+
+            <h2>
+                😔 No historical place found.
+            </h2>
+
+            <p>
+                Try searching for another place,
+                city, province, or region.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<script>
+
+function searchPlaces() {
+
+    const search =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const cards =
+        document.querySelectorAll(".result-card");
+
+
+    const noResults =
+        document.getElementById("noResults");
+
+
+    let found = 0;
+
+
+    cards.forEach(card => {
+
+        const data =
+            card
+            .getAttribute("data-search");
+
+
+        if (data.includes(search)) {
+
+            card.style.display = "flex";
+
+            found++;
+
+        }
+
+        else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+
+    if (found === 0) {
+
+        noResults.style.display = "block";
+
+    }
+
+    else {
+
+        noResults.style.display = "none";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lakbay Kasaysayan | Philippine Historical Places</title>
+
+<style>
+
+/* =========================
+   BASIC SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f7f1df;
+    color: #222;
+}
+
+:root {
+    --blue: #123c5a;
+    --darkblue: #082c44;
+    --red: #c62828;
+    --yellow: #f4c542;
+    --blue: #123c5a;
+    --white: #ffffff;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    z-index: 1000;
+
+    background: rgba(8, 44, 68, 0.97);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 15px 6%;
+
+    box-shadow: 0 3px 15px rgba(0,0,0,.25);
+}
+
+
+.logo {
+
+    color: var(--yellow);
+
+    font-size: 23px;
+
+    font-weight: bold;
+
+    text-decoration: none;
+}
+
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    list-style: none;
+}
+
+
+.nav-links a {
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition: .3s;
+}
+
+
+.nav-links a:hover {
+
+    color: var(--yellow);
+}
+
+
+/* =========================
+   SEARCH BUTTON IN NAV
+========================= */
+
+.nav-search {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    background: white;
+
+    padding: 8px 15px;
+
+    border-radius: 25px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+
+.nav-search:hover {
+
+    transform: scale(1.05);
+
+    background: var(--yellow);
+}
+
+
+.nav-search a {
+
+    text-decoration: none;
+
+    color: var(--blue);
+
+    font-weight: bold;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    color: white;
+
+    padding: 100px 7% 50px;
+
+    background:
+
+        linear-gradient(
+            rgba(4,35,55,.72),
+            rgba(4,35,55,.80)
+        ),
+
+        url("https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=2000&q=85");
+
+    background-size: cover;
+
+    background-position: center;
+}
+
+
+.hero-content {
+
+    max-width: 950px;
+
+    animation: fadeUp 1.2s ease;
+}
+
+
+.hero h1 {
+
+    font-size: clamp(45px, 7vw, 80px);
+
+    color: var(--yellow);
+
+    margin-bottom: 20px;
+
+    text-shadow: 3px 4px 10px #000;
+}
+
+
+.hero p {
+
+    font-size: 22px;
+
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+}
+
+
+.btn {
+
+    display: inline-block;
+
+    padding: 14px 28px;
+
+    border-radius: 30px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    transition: .3s;
+}
+
+
+.btn-primary {
+
+    background: var(--red);
+
+    color: white;
+}
+
+
+.btn-primary:hover {
+
+    background: var(--yellow);
+
+    color: #222;
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+
+    padding: 90px 7%;
+}
+
+
+.section-title {
+
+    text-align: center;
+
+    margin-bottom: 45px;
+}
+
+
+.section-title h2 {
+
+    font-size: 42px;
+
+    color: var(--blue);
+
+    margin-bottom: 10px;
+}
+
+
+.section-title p {
+
+    color: #666;
+
+    font-size: 18px;
+}
+
+
+/* =========================
+   INTRODUCTION
+========================= */
+
+.introduction {
+
+    background: white;
+
+    text-align: center;
+}
+
+
+.introduction-content {
+
+    max-width: 900px;
+
+    margin: auto;
+}
+
+
+.introduction p {
+
+    font-size: 19px;
+
+    line-height: 1.9;
+}
+
+
+/* =========================
+   PLACES
+========================= */
+
+.places-section {
+
+    background: #eee5cd;
+}
+
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(280px, 1fr));
+
+    gap: 30px;
+}
+
+
+.card {
+
+    background: white;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.12);
+
+    transition: .4s;
+}
+
+
+.card:hover {
+
+    transform: translateY(-10px);
+
+    box-shadow:
+        0 18px 35px rgba(0,0,0,.20);
+}
+
+
+.card img {
+
+    width: 100%;
+
+    height: 220px;
+
+    object-fit: cover;
+}
+
+
+.card-content {
+
+    padding: 25px;
+}
+
+
+.card-number {
+
+    display: inline-block;
+
+    background: var(--red);
+
+    color: white;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+
+    margin-bottom: 10px;
+}
+
+
+.location {
+
+    color: var(--red);
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+
+.card h3 {
+
+    color: var(--blue);
+
+    font-size: 24px;
+
+    margin-bottom: 10px;
+}
+
+
+.card p {
+
+    line-height: 1.6;
+
+    color: #555;
+}
+
+
+.discover-btn {
+
+    margin-top: 18px;
+
+    padding: 11px 20px;
+
+    background: var(--blue);
+
+    color: white;
+
+    border: none;
+
+    border-radius: 25px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: .3s;
+}
+
+
+.discover-btn:hover {
+
+    background: var(--red);
+
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   MAP
+========================= */
+
+.map-section {
+
+    background: white;
+
+    text-align: center;
+}
+
+
+.ph-map {
+
+    width: 90%;
+
+    max-width: 850px;
+
+    height: 330px;
+
+    margin: auto;
+}
+
+
+.region {
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+
+.region:hover {
+
+    opacity: .75;
+
+    transform: scale(1.03);
+}
+
+
+.region-label {
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    fill: white;
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   TIMELINE
+========================= */
+
+.timeline-section {
+
+    background: var(--blue);
+
+    color: white;
+}
+
+
+.timeline-section h2 {
+
+    color: var(--yellow);
+}
+
+
+.timeline {
+
+    max-width: 850px;
+
+    margin: auto;
+
+    border-left: 4px solid var(--yellow);
+
+    padding-left: 35px;
+}
+
+
+.timeline-item {
+
+    margin-bottom: 40px;
+
+    position: relative;
+}
+
+
+.timeline-item::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -48px;
+
+    top: 3px;
+
+    width: 20px;
+
+    height: 20px;
+
+    background: var(--red);
+
+    border: 4px solid var(--yellow);
+
+    border-radius: 50%;
+}
+
+
+.timeline-year {
+
+    color: var(--yellow);
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+
+.timeline-item p {
+
+    line-height: 1.7;
+}
+
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery-section {
+
+    background: white;
+}
+
+
+.gallery-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(230px,1fr));
+
+    gap: 18px;
+}
+
+
+.gallery-item {
+
+    overflow: hidden;
+
+    border-radius: 15px;
+
+    cursor: pointer;
+}
+
+
+.gallery-item img {
+
+    width: 100%;
+
+    height: 230px;
+
+    object-fit: cover;
+
+    transition: .5s;
+}
+
+
+.gallery-item:hover img {
+
+    transform: scale(1.1);
+}
+
+
+/* =========================
+   QUIZ
+========================= */
+
+.quiz-section {
+
+    background: #eee5cd;
+}
+
+
+.quiz-box {
+
+    max-width: 850px;
+
+    margin: auto;
+
+    background: var(--blue);
+
+    color: white;
+
+    padding: 40px;
+
+    border-radius: 20px;
+}
+
+
+.quiz-question {
+
+    margin-bottom: 30px;
+}
+
+
+.quiz-question h3 {
+
+    color: var(--yellow);
+
+    margin-bottom: 15px;
+}
+
+
+.option {
+
+    display: block;
+
+    width: 100%;
+
+    text-align: left;
+
+    padding: 13px 18px;
+
+    margin: 8px 0;
+
+    border: 2px solid rgba(255,255,255,.2);
+
+    background: rgba(255,255,255,.08);
+
+    color: white;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+
+.option:hover {
+
+    background: rgba(255,255,255,.2);
+}
+
+
+.option.selected {
+
+    background: var(--yellow);
+
+    color: #222;
+}
+
+
+#submitQuiz {
+
+    padding: 14px 30px;
+
+    background: var(--red);
+
+    color: white;
+
+    border: none;
+
+    border-radius: 30px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   MODAL
+========================= */
+
+.modal {
+
+    display: none;
+
+    position: fixed;
+
+    z-index: 3000;
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background: rgba(0,0,0,.75);
+
+    padding: 60px 20px;
+
+    overflow-y: auto;
+}
+
+
+.modal-content {
+
+    max-width: 800px;
+
+    margin: auto;
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 40px;
+
+    position: relative;
+}
+
+
+.modal-content img {
+
+    width: 100%;
+
+    height: 300px;
+
+    object-fit: cover;
+
+    border-radius: 15px;
+
+    margin-bottom: 20px;
+}
+
+
+.modal-content h2 {
+
+    color: var(--blue);
+
+    font-size: 35px;
+}
+
+
+.modal-content h3 {
+
+    color: var(--white);
+
+    margin-top: 25px;
+}
+
+
+.modal-content p {
+
+    line-height: 1.8;
+
+    margin-top: 8px;
+}
+
+
+.close {
+
+    position: absolute;
+
+    top: 10px;
+
+    right: 25px;
+
+    font-size: 40px;
+
+    cursor: pointer;
+}
+
+
+.close:hover {
+
+    color: var(--red);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    background: var(--darkblue);
+
+    color: white;
+
+    text-align: center;
+
+    padding: 40px 20px;
+}
+
+
+footer h2 {
+
+    color: var(--yellow);
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(40px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 800px) {
+
+    .navbar {
+
+        flex-direction: column;
+
+        gap: 12px;
+
+    }
+
+    .nav-links {
+
+        gap: 12px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+    }
+
+    .nav-links a {
+
+        font-size: 13px;
+
+    }
+
+    .hero {
+
+        padding-top: 150px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav class="navbar">
+
+    <a href="#home" class="logo">
+        🇵🇭 Lakbay Kasaysayan
+    </a>
+
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="#home">Home</a>
+        </li>
+
+        <li>
+            <a href="#places">Places</a>
+        </li>
+
+        <li>
+            <a href="#map">Map</a>
+        </li>
+
+        <li>
+            <a href="#timeline">Timeline</a>
+        </li>
+
+        <li>
+	<a href="quiz.html" target="_blank">Quiz</a>
+
+        </li>
+
+    </ul>
+
+
+    <!-- SEARCH OPENS ANOTHER PAGE -->
+
+    <div class="nav-search">
+
+        🔍
+
+        <a href="search.html">
+            Search
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            Discover Philippine History
+        </h1>
+
+        <p>
+            Journey through the places, people, and events
+            that shaped the history of the Philippines.
+        </p>
+
+        <a
+            href="#places"
+            class="btn btn-primary">
+
+            Explore Historical Places
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     INTRODUCTION
+========================= -->
+
+<section class="introduction">
+
+    <div class="section-title">
+
+        <h2>
+            Our Heritage, Our Story
+        </h2>
+
+        <p>
+            Understanding the past helps us appreciate who we are today.
+        </p>
+
+    </div>
+
+
+    <div class="introduction-content">
+
+        <p>
+
+            The Philippines is rich in historical places that preserve
+            the stories of our ancestors, heroes, struggles, culture,
+            and achievements.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PLACES
+========================= -->
+
+<section
+    class="places-section"
+    id="places">
+
+    <div class="section-title">
+
+        <h2>
+            🏛️ 10 Historical Places
+        </h2>
+
+        <p>
+            Explore important landmarks from different parts
+            of the Philippines.
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <!-- 1 -->
+
+        <div class="card">
+
+            <img src="https://www.tripsavvy.com/thmb/r43qEVQKEIW6ZmmHFASFrkbRxaU=/750x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-515030857-599ff63e03f402001100ee1d.jpg">
+
+            <div class="card-content">
+
+                <span class="card-number">
+                    01
+                </span>
+
+                <div class="location">
+                    📍 Manila, Luzon
+                </div>
+
+                <h3>
+                    Intramuros
+                </h3>
+
+                <p>
+                    The historic walled city of Manila.
+                </p>
+
+                <button
+                    class="discover-btn"
+                    onclick="showPlace('intramuros')">
+
+                    Discover More →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 2 -->
+
+        <div class="card">
+
+            <img src="https://img.magnific.com/premium-photo/rizal-park-luneta-rizal-monument-manila-philippines_1324215-813.jpg">
+
+            <div class="card-content">
+
+                <span class="card-number">
+                    02
+                </span>
+
+                <div class="location">
+                    📍 Manila, Luzon
+                </div>
+
+                <h3>
+                    Rizal Park
+                </h3>
+
+                <p>
+                    A historical park honoring Dr. José Rizal.
+                </p>
+
+                <button
+                    class="discover-btn"
+                    onclick="showPlace('rizal')">
+
+                    Discover More →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 3 -->
+
+        <div class="card">
+
+            <img src="https://thebulacan.com/wp-content/uploads/2024/01/Barasoain-Church.jpg">
+
+            <div class="card-content">
+
+                <span class="card-number">
+                    03
+                </span>
+
+                <div class="location">
+                    📍 Malolos, Bulacan
+                </div>
+
+                <h3>
+                    Barasoain Church
+                </h3>
+
+                <p>
+                    An important landmark of the First Philippine Republic.
+                </p>
+
+                <button
+                    class="discover-btn"
+                    onclick="showPlace('barasoain')">
+
+                    Discover More →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 4 -->
+
+        <div class="card">
+
+            <img src="https://www.lamudi.com.ph/journal/wp-content/uploads/2022/08/425.jpg">
+
+            <div class="card-content">
+
+                <span class="card-number">
+                    04
+                </span>
+
+                <div class="location">
+                    📍 Kawit, Cavite
+                </div>
+
+                <h3>
+                    Aguinaldo Shrine
+                </h3>
+
+                <p>
+                    Site of the proclamation of Philippine independence.
+                </p>
+
+                <button
+                    class="discover-btn"
+                    onclick="showPlace('aguinaldo')">
+
+                    Discover More →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 5 -->
+
+        <div class="card">
+
+            <img src="https://media-cdn.tripadvisor.com/media/photo-s/1a/aa/1e/23/museum.jpg">
+
+            <div class="card-content">
+
+                <span class="card-number">
+                    05
+                </span>
+
+                <div class="location">
+                    📍 Batangas
+                </div>
+
+                <h3>
+                    Mabini Shrine
+                </h3>
+
+                <p>
+                    A site honoring Apolinario Mabini.
+                </p>
+
+                <button
+                    class="discover-btn"
+                    onclick="showPlace('mabini')">
+
+                    Discover More →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 6 -->
+
+        <div class="card">
+
+            <img src="https://kahibalo.com/wp-content/uploads/2024/10/krzyz-magellana-cebu-filipiny-fundacja-kahibalo-1.jpg">
+
+            <div class="card-content">
+
+                <span class="card-number">
+                    06
+                </span>
+
+                <div class="location">
+                    📍 Cebu
+                </div>
+
+                <h3>
+                    Magellan's Cross
+                </h3>
+
+                <p>
+                    A famous historical landmark in Cebu.
+                </p>
+
+                <button
+                    class="discover-btn"
+                    onclick="showPlace('magellan')">
+
+                    Discover More →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 7 -->
+
+        <div class="card">
+
+            <img src="https://cebuinsights.com/wp-content/uploads/2021/07/Mactan-Shrine-1.webp">
+
+            <div class="card-content">
+
+                <span class="card-number">
+                    07
+                </span>
+
+                <div class="location">
+                    📍 Lapu-Lapu City
+                </div>
+
+                <h3>
+                    Mactan Shrine
+                </h3>
+
+                <p>
+                    A landmark commemorating the Battle of Mactan.
+                </p>
+
+                <button
+                    class="discover-btn"
+                    onclick="showPlace('mactan')">
+
+                    Discover More →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 8 -->
+
+        <div class="card">
+
+            <img src="https://1.bp.blogspot.com/-MqzVslod6F4/T-FPO-7oVxI/AAAAAAAABIw/VlZNHd_OqLE/w1200-h630-p-k-no-nu/miagaochurch1.jpg">
+
+            <div class="card-content">
+
+                <span class="card-number">
+                    08
+                </span>
+
+                <div class="location">
+                    📍 Iloilo
+                </div>
+
+                <h3>
+                    Miagao Church
+                </h3>
+
+                <p>
+                    A famous historic church in Iloilo.
+                </p>
+
+                <button
+                    class="discover-btn"
+                    onclick="showPlace('miagao')">
+
+                    Discover More →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 9 -->
+
+        <div class="card">
+
+            <img src="https://1.bp.blogspot.com/-4jsW8Fd54BA/XoPI3oiBGjI/AAAAAAAAPBs/bHC0cJLux0UoxMXOK0JQGeryfeDuJ_QlQCLcBGAsYHQ/w640-h442/rizal-shrine-dapitan.JPG">
+
+            <div class="card-content">
+
+                <span class="card-number">
+                    09
+                </span>
+
+                <div class="location">
+                    📍 Dapitan
+                </div>
+
+                <h3>
+                    Rizal Shrine Dapitan
+                </h3>
+
+                <p>
+                    A site connected to Rizal's exile.
+                </p>
+
+                <button
+                    class="discover-btn"
+                    onclick="showPlace('dapitan')">
+
+                    Discover More →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- 10 -->
+
+        <div class="card">
+
+            <img src="https://i.pinimg.com/originals/d1/5f/92/d15f92ea081f23f54622de415f4ac4a8.jpg">
+
+            <div class="card-content">
+
+                <span class="card-number">
+                    10
+                </span>
+
+                <div class="location">
+                    📍 Zamboanga City
+                </div>
+
+                <h3>
+                    Fort Pilar
+                </h3>
+
+                <p>
+                    One of Zamboanga City's historic landmarks.
+                </p>
+
+                <button
+                    class="discover-btn"
+                    onclick="showPlace('fortpilar')">
+
+                    Discover More →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     MAP
+========================= -->
+
+<section
+    class="map-section"
+    id="map">
+
+    <div class="section-title">
+
+        <h2>
+            🗺️ Explore by Region
+        </h2>
+
+        <p>
+            Click a region to explore.
+        </p>
+
+    </div>
+
+
+    <svg
+        class="ph-map"
+        viewBox="0 0 800 330">
+
+
+        <path
+            class="region"
+            d="M170 35
+            C220 15 300 30 330 70
+            C360 105 330 145 295 155
+            C250 170 185 155 145 125
+            C120 105 125 60 170 35Z"
+            fill="#c62828"
+            onclick="filterRegion('Luzon')"/>
+
+        <text
+            x="220"
+            y="100"
+            class="region-label">
+
+            LUZON
+
+        </text>
+
+
+        <path
+            class="region"
+            d="M300 165
+            C350 145 420 150 455 180
+            C475 200 455 230 420 235
+            C375 245 320 225 295 205
+            C280 190 285 175 300 165Z"
+            fill="#f4c542"
+            onclick="filterRegion('Visayas')"/>
+
+        <text
+            x="345"
+            y="200"
+            class="region-label"
+            style="fill:#222">
+
+            VISAYAS
+
+        </text>
+
+
+        <path
+            class="region"
+            d="M430 230
+            C490 200 600 210 660 245
+            C700 270 690 305 640 315
+            C570 330 485 315 440 285
+            C410 265 405 245 430 230Z"
+            fill="#123c5a"
+            onclick="filterRegion('Mindanao')"/>
+
+        <text
+            x="520"
+            y="270"
+            class="region-label">
+
+            MINDANAO
+
+        </text>
+
+    </svg>
+
+</section>
+
+
+<!-- =========================
+     TIMELINE
+========================= -->
+
+<section
+    class="timeline-section"
+    id="timeline">
+
+    <div class="section-title">
+
+        <h2>
+            📜 Philippine History Timeline
+        </h2>
+
+    </div>
+
+
+    <div class="timeline">
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-year">
+                1521
+            </div>
+
+            <p>
+                Magellan's expedition arrived in the Philippine
+                archipelago.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-year">
+                1565
+            </div>
+
+            <p>
+                Miguel López de Legazpi established a permanent
+                Spanish settlement in Cebu.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-year">
+                1896
+            </div>
+
+            <p>
+                The Philippine Revolution began.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-year">
+                1898
+            </div>
+
+            <p>
+                Philippine independence was proclaimed
+                on June 12 in Kawit, Cavite.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-year">
+                1899
+            </div>
+
+            <p>
+                The First Philippine Republic was inaugurated
+                in Malolos, Bulacan.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-year">
+                1946
+            </div>
+
+            <p>
+                The Philippines became an independent republic.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     MODAL
+========================= -->
+
+<div
+    id="placeModal"
+    class="modal">
+
+    <div class="modal-content">
+
+        <span
+            class="close"
+            onclick="closePlace()">
+
+            ×
+
+        </span>
+
+
+        <img id="modalImage">
+
+
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalLocation"></p>
+
+
+        <h3>
+            📜 Historical Background
+        </h3>
+
+        <p id="modalHistory"></p>
+
+
+        <h3>
+            💡 Did You Know?
+        </h3>
+
+        <p id="modalFact"></p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <h2>
+        🇵🇭 Lakbay Kasaysayan
+    </h2>
+
+    <p>
+        Preserving the past • Understanding the present •
+        Inspiring the future
+    </p>
+
+    <br>
+
+    <p>
+        © 2026 Philippine Historical Places
+
+ </p>
+	
+	<br>
+	<p>
+	By: Princess Nicole U. Rivera
+    </p>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   HISTORICAL PLACES
+========================= */
+
+const places = {
+
+    intramuros: {
+
+        title: "Intramuros",
+
+        location: "📍 Manila, Luzon",
+
+        image:
+        "https://www.tripsavvy.com/thmb/XkGn84kdFqG2Pb3dGm9ojhO2sbo=/5150x3427/filters:no_upscale():max_bytes(150000):strip_icc()/entrance-to-the-old-fort-santiago-intramuros-manila-luzon-philippines-southeast-asia-asia-515035601-591ae8a85f9b58f4c0be8a6e.jpg",
+
+        history:
+        "Intramuros, meaning 'within the walls,' is the historic walled district of Manila. It became an important center of Spanish colonial administration, religion, education, and commerce.",
+
+        fact:
+        "Intramuros is known for its massive defensive walls and historic structures."
+
+    },
+
+
+    rizal: {
+
+        title: "Rizal Park",
+
+        location: "📍 Manila, Luzon",
+
+        image:
+        "https://www.joserizal.com/jrwp/wp-content/uploads/2012/12/rizal-park-monument-dusk-1400x933.png",
+
+        history:
+        "Rizal Park, also known as Luneta, is one of the country's most important historical parks.",
+
+        fact:
+        "The park contains the Rizal Monument."
+
+    },
+
+
+    barasoain: {
+
+        title: "Barasoain Church",
+
+        location: "📍 Malolos, Bulacan",
+
+        image:
+        "https://1.bp.blogspot.com/-wCUoV-FSckQ/XX1kC-xayGI/AAAAAAAANYw/zH5pOM5bI2AhF5J4JGkEASTj-GPPRNadQCLcBGAsYHQ/s1600/barasoain-church.JPG",
+
+        history:
+        "Barasoain Church became closely associated with the Malolos Congress and the First Philippine Republic.",
+
+        fact:
+        "It is one of the most historically important churches in the Philippines."
+
+    },
+
+
+    aguinaldo: {
+
+        title: "Aguinaldo Shrine",
+
+        location: "📍 Kawit, Cavite",
+
+        image:
+        "https://media-cdn.tripadvisor.com/media/photo-s/12/1d/64/a6/the-symbolic-balcony.jpg",
+
+        history:
+        "The Aguinaldo Shrine is the ancestral home of Emilio Aguinaldo where Philippine independence was proclaimed on June 12, 1898.",
+
+        fact:
+        "The Philippine flag was unfurled during the independence proclamation."
+
+    },
+
+
+    mabini: {
+
+        title: "Mabini Shrine",
+
+        location: "📍 Batangas",
+
+        image:
+        "http://www.batangas-philippines.com/images/Mabini-Shrine.jpg",
+
+        history:
+        "The Mabini Shrine honors Apolinario Mabini, an important Filipino revolutionary thinker and statesman.",
+
+        fact:
+        "Mabini was known for his political writings and ideas."
+
+    },
+
+
+    magellan: {
+
+        title: "Magellan's Cross",
+
+        location: "📍 Cebu",
+
+        image:
+        "https://i.pinimg.com/736x/e4/2c/63/e42c63d9c5dab5fce701e5b9290a933c.jpg",
+
+        history:
+        "Magellan's Cross is a famous Cebu landmark associated with the arrival of Ferdinand Magellan in 1521.",
+
+        fact:
+        "The cross is housed inside a small chapel."
+
+    },
+
+
+    mactan: {
+
+        title: "Mactan Shrine",
+
+        location: "📍 Lapu-Lapu City, Cebu",
+
+        image:
+        "https://shellwanders.com/wp-content/uploads/2021/02/lapu-lapu-monument-mactan-shrine-lapu-lapu-city-cebu.jpg",
+
+        history:
+        "Mactan Shrine commemorates the Battle of Mactan and the leadership of Lapulapu.",
+
+        fact:
+        "The site contains a monument dedicated to Lapulapu."
+
+    },
+
+
+    miagao: {
+
+        title: "Miagao Church",
+
+        location: "📍 Iloilo",
+
+        image:
+        "https://as2.ftcdn.net/v2/jpg/05/99/73/71/1000_F_599737106_MBX30MgfLNmQl7HEuQ3uEFluP54CA4NY.jpg",
+
+        history:
+        "Miagao Church is a famous historic stone church in Iloilo.",
+
+        fact:
+        "It forms part of the Baroque Churches of the Philippines UNESCO World Heritage property."
+
+    },
+
+
+    dapitan: {
+
+        title: "Rizal Shrine Dapitan",
+
+        location: "📍 Dapitan, Zamboanga del Norte",
+
+        image:
+        "https://i.ytimg.com/vi/Ye9jISbW5Rk/maxresdefault.jpg",
+
+        history:
+        "The Rizal Shrine commemorates the period when Dr. José Rizal lived in exile in Dapitan.",
+
+        fact:
+        "Rizal practiced medicine and taught students during his exile."
+
+    },
+
+
+    fortpilar: {
+
+        title: "Fort Pilar",
+
+        location: "📍 Zamboanga City",
+
+        image:
+        "https://live.staticflickr.com/5174/5446736829_786b55e0b5_z.jpg",
+
+        history:
+        "Fort Pilar is a historic military fortress in Zamboanga City.",
+
+        fact:
+        "It is one of Zamboanga City's most recognizable historical landmarks."
+
+    }
+
+};
+
+
+/* =========================
+   DISCOVER MORE
+========================= */
+
+function showPlace(place) {
+
+    const data = places[place];
+
+    document.getElementById("modalTitle").innerText =
+        data.title;
+
+    document.getElementById("modalLocation").innerText =
+        data.location;
+
+    document.getElementById("modalImage").src =
+        data.image;
+
+    document.getElementById("modalHistory").innerText =
+        data.history;
+
+    document.getElementById("modalFact").innerText =
+        data.fact;
+
+    document.getElementById("placeModal").style.display =
+        "block";
+
+}
+
+
+function closePlace() {
+
+    document.getElementById("placeModal").style.display =
+        "none";
+
+}
+
+
+/* =========================
+   MAP
+========================= */
+
+function filterRegion(region) {
+
+    alert(
+        "You selected " +
+        region +
+        ". Scroll to the Historical Places section to explore."
+    );
+
+}
+
+
+/* =========================
+   QUIZ
+========================= */
+
+let answers = {
+
+    1: "A",
+
+    2: "A",
+
+    3: "B",
+
+    4: "A",
+
+    5: "A"
+
+};
+
+
+let userAnswers = {};
+
+
+function selectAnswer(button, answer) {
+
+    const question =
+        button.closest(".quiz-question");
+
+    question
+        .querySelectorAll(".option")
+        .forEach(btn => {
+
+            btn.classList.remove("selected");
+
+        });
+
+
+    button.classList.add("selected");
+
+
+    const questions =
+        Array.from(
+            document.querySelectorAll(".quiz-question")
+        );
+
+
+    const number =
+        questions.indexOf(question) + 1;
+
+
+    userAnswers[number] =
+        answer;
+
+}
+
+
+function calculateScore() {
+
+    let score = 0;
+
+
+    for (let i = 1; i <= 5; i++) {
+
+        if (userAnswers[i] === answers[i]) {
+
+            score++;
+
+        }
+
+    }
+
+
+    document.getElementById("quizResult").innerText =
+        "🏆 Your Score: " +
+        score +
+        " / 5";
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Philippine History Quiz</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f7f1df;
+    color: #222;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+
+    background: #082c44;
+
+    padding: 18px 7%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+.logo {
+
+    color: #f4c542;
+
+    font-size: 23px;
+
+    font-weight: bold;
+
+}
+
+.back {
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+}
+
+.back:hover {
+
+    color: #f4c542;
+
+}
+
+
+/* =========================
+   QUIZ PAGE
+========================= */
+
+.quiz-page {
+
+    min-height: 100vh;
+
+    padding: 120px 7% 80px;
+
+}
+
+
+.quiz-header {
+
+    text-align: center;
+
+    margin-bottom: 40px;
+
+}
+
+
+.quiz-header h1 {
+
+    color: #123c5a;
+
+    font-size: 48px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.quiz-header p {
+
+    color: #666;
+
+    font-size: 18px;
+
+}
+
+
+/* =========================
+   QUIZ BOX
+========================= */
+
+.quiz-container {
+
+    max-width: 900px;
+
+    margin: auto;
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.15);
+
+}
+
+
+/* =========================
+   QUESTIONS
+========================= */
+
+.question {
+
+    margin-bottom: 35px;
+
+    padding-bottom: 25px;
+
+    border-bottom: 1px solid #ddd;
+
+}
+
+
+.question h2 {
+
+    color: #123c5a;
+
+    font-size: 21px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.option {
+
+    display: block;
+
+    width: 100%;
+
+    text-align: left;
+
+    padding: 14px 18px;
+
+    margin: 8px 0;
+
+    border: 2px solid #ddd;
+
+    background: white;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    transition: .3s;
+
+}
+
+
+.option:hover {
+
+    border-color: #123c5a;
+
+    background: #f0f5f8;
+
+}
+
+
+.option.selected {
+
+    background: #f4c542;
+
+    border-color: #d3a600;
+
+}
+
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
+
+.submit-btn {
+
+    display: block;
+
+    margin: 30px auto 0;
+
+    padding: 15px 35px;
+
+    background: #c62828;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 30px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+
+.submit-btn:hover {
+
+    background: #082c44;
+
+    transform: translateY(-3px);
+
+}
+
+
+/* =========================
+   RESULT
+========================= */
+
+.result {
+
+    display: none;
+
+    margin-top: 30px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    background: #082c44;
+
+    color: white;
+
+    border-radius: 15px;
+
+}
+
+
+.result h2 {
+
+    color: #f4c542;
+
+    font-size: 32px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.result p {
+
+    font-size: 18px;
+
+}
+
+
+/* =========================
+   RETRY BUTTON
+========================= */
+
+.retry-btn {
+
+    margin-top: 20px;
+
+    padding: 12px 25px;
+
+    background: #f4c542;
+
+    color: #222;
+
+    border: none;
+
+    border-radius: 25px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 700px) {
+
+    .quiz-header h1 {
+
+        font-size: 35px;
+
+    }
+
+    .quiz-container {
+
+        padding: 25px;
+
+    }
+
+    .navbar {
+
+        flex-direction: column;
+
+        gap: 10px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        🇵🇭 Lakbay Kasaysayan
+
+    </div>
+
+
+    <a
+        href="index.html"
+        class="back">
+
+        ← Back to Home
+
+    </a>
+
+</nav>
+
+
+<!-- =========================
+     QUIZ
+========================= -->
+
+<section class="quiz-page">
+
+
+    <div class="quiz-header">
+
+        <h1>
+            🧠 Philippine History Quiz
+        </h1>
+
+        <p>
+            Test your knowledge about the historical
+            places of the Philippines!
+        </p>
+
+    </div>
+
+
+    <div class="quiz-container">
+
+
+        <!-- QUESTION 1 -->
+
+        <div class="question">
+
+            <h2>
+                1. Where was Philippine independence
+                proclaimed on June 12, 1898?
+            </h2>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 1, 'A')">
+
+                A. Kawit, Cavite
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 1, 'B')">
+
+                B. Cebu
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 1, 'C')">
+
+                C. Manila
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 1, 'D')">
+
+                D. Davao
+
+            </button>
+
+        </div>
+
+
+        <!-- QUESTION 2 -->
+
+        <div class="question">
+
+            <h2>
+                2. What is Intramuros famous for?
+            </h2>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 2, 'A')">
+
+                A. Its beaches
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 2, 'B')">
+
+                B. Its historic walls
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 2, 'C')">
+
+                C. Its rice terraces
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 2, 'D')">
+
+                D. Its volcano
+
+            </button>
+
+        </div>
+
+
+        <!-- QUESTION 3 -->
+
+        <div class="question">
+
+            <h2>
+                3. Who is honored by the Rizal Monument
+                in Rizal Park?
+            </h2>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 3, 'A')">
+
+                A. Emilio Aguinaldo
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 3, 'B')">
+
+                B. José Rizal
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 3, 'C')">
+
+                C. Andres Bonifacio
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 3, 'D')">
+
+                D. Apolinario Mabini
+
+            </button>
+
+        </div>
+
+
+        <!-- QUESTION 4 -->
+
+        <div class="question">
+
+            <h2>
+                4. Where can Magellan's Cross be found?
+            </h2>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 4, 'A')">
+
+                A. Cebu
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 4, 'B')">
+
+                B. Manila
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 4, 'C')">
+
+                C. Iloilo
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 4, 'D')">
+
+                D. Baguio
+
+            </button>
+
+        </div>
+
+
+        <!-- QUESTION 5 -->
+
+        <div class="question">
+
+            <h2>
+                5. Where is Fort Pilar located?
+            </h2>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 5, 'A')">
+
+                A. Zamboanga City
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 5, 'B')">
+
+                B. Cebu City
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 5, 'C')">
+
+                C. Manila
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 5, 'D')">
+
+                D. Vigan
+
+            </button>
+
+        </div>
+
+
+        <!-- QUESTION 6 -->
+
+        <div class="question">
+
+            <h2>
+                6. Where is Barasoain Church located?
+            </h2>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 6, 'A')">
+
+                A. Malolos, Bulacan
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 6, 'B')">
+
+                B. Davao City
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 6, 'C')">
+
+                C. Bohol
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 6, 'D')">
+
+                D. Palawan
+
+            </button>
+
+        </div>
+
+
+        <!-- QUESTION 7 -->
+
+        <div class="question">
+
+            <h2>
+                7. What historical event is associated
+                with the Mactan Shrine?
+            </h2>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 7, 'A')">
+
+                A. Battle of Mactan
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 7, 'B')">
+
+                B. Cry of Pugad Lawin
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 7, 'C')">
+
+                C. EDSA Revolution
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 7, 'D')">
+
+                D. Malolos Congress
+
+            </button>
+
+        </div>
+
+
+        <!-- QUESTION 8 -->
+
+        <div class="question">
+
+            <h2>
+                8. In which province is Miagao Church located?
+            </h2>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 8, 'A')">
+
+                A. Iloilo
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 8, 'B')">
+
+                B. Cavite
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 8, 'C')">
+
+                C. Batangas
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 8, 'D')">
+
+                D. Laguna
+
+            </button>
+
+        </div>
+
+
+        <!-- QUESTION 9 -->
+
+        <div class="question">
+
+            <h2>
+                9. Where was José Rizal exiled?
+            </h2>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 9, 'A')">
+
+                A. Dapitan
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 9, 'B')">
+
+                B. Cebu
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 9, 'C')">
+
+                C. Manila
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 9, 'D')">
+
+                D. Vigan
+
+            </button>
+
+        </div>
+
+
+        <!-- QUESTION 10 -->
+
+        <div class="question">
+
+            <h2>
+                10. Who led the resistance against Magellan
+                during the Battle of Mactan?
+            </h2>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 10, 'A')">
+
+                A. Lapulapu
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 10, 'B')">
+
+                B. José Rizal
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 10, 'C')">
+
+                C. Emilio Aguinaldo
+
+            </button>
+
+
+            <button
+                class="option"
+                onclick="selectAnswer(this, 10, 'D')">
+
+                D. Andres Bonifacio
+
+            </button>
+
+        </div>
+
+
+        <!-- SUBMIT -->
+
+        <button
+            class="submit-btn"
+            onclick="checkQuiz()">
+
+            🏆 Submit Quiz
+
+        </button>
+
+
+        <!-- RESULT -->
+
+        <div
+            class="result"
+            id="result">
+
+            <h2 id="score"></h2>
+
+            <p id="message"></p>
+
+
+            <button
+                class="retry-btn"
+                onclick="location.reload()">
+
+                🔄 Try Again
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<script>
+
+
+/* =========================
+   CORRECT ANSWERS
+========================= */
+
+const correctAnswers = {
+
+    1: "A",
+
+    2: "B",
+
+    3: "B",
+
+    4: "A",
+
+    5: "A",
+
+    6: "A",
+
+    7: "A",
+
+    8: "A",
+
+    9: "A",
+
+    10: "A"
+
+};
+
+
+let userAnswers = {};
+
+
+/* =========================
+   SELECT ANSWER
+========================= */
+
+function selectAnswer(button, question, answer) {
+
+
+    const questionBox =
+        button.parentElement;
+
+
+    const buttons =
+        questionBox.querySelectorAll(".option");
+
+
+    buttons.forEach(btn => {
+
+        btn.classList.remove("selected");
+
+    });
+
+
+    button.classList.add("selected");
+
+
+    userAnswers[question] =
+        answer;
+
+}
+
+
+/* =========================
+   CHECK QUIZ
+========================= */
+
+function checkQuiz() {
+
+
+    let score = 0;
+
+
+    for (
+        let i = 1;
+        i <= 10;
+        i++
+    ) {
+
+        if (
+            userAnswers[i] ===
+            correctAnswers[i]
+        ) {
+
+            score++;
+
+        }
+
+    }
+
+
+    const result =
+        document.getElementById("result");
+
+
+    const scoreText =
+        document.getElementById("score");
+
+
+    const message =
+        document.getElementById("message");
+
+
+    scoreText.innerText =
+        "Your Score: " +
+        score +
+        " / 10";
+
+
+    if (score === 10) {
+
+        message.innerText =
+            "🏆 Excellent! You are a Philippine History expert!";
+
+    }
+
+    else if (score >= 8) {
+
+        message.innerText =
+            "🌟 Very good! You know Philippine history well!";
+
+    }
+
+    else if (score >= 5) {
+
+        message.innerText =
+            "👍 Good job! Keep learning about our history!";
+
+    }
+
+    else {
+
+        message.innerText =
+            "📚 Keep studying! You can do better next time!";
+
+    }
+
+
+    result.style.display =
+        "block";
+
+
+    result.scrollIntoView({
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
